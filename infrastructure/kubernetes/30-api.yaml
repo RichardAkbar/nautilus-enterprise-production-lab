@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nautilus-api
+  namespace: nautilus
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: nautilus-api}
+  template:
+    metadata:
+      labels: {app: nautilus-api}
+    spec:
+      containers:
+        - name: api
+          image: nautilus-api:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports: [{containerPort: 3000}]
+          envFrom:
+            - configMapRef: {name: nautilus-config}
+            - secretRef: {name: nautilus-db-secret}
+          readinessProbe:
+            httpGet: {path: /ready, port: 3000}
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /health, port: 3000}
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: 500m, memory: 512Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nautilus-api
+  namespace: nautilus
+spec:
+  selector: {app: nautilus-api}
+  ports: [{port: 3000, targetPort: 3000}]

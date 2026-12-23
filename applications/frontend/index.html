@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nautilus Store</title>
+<style>
+body{font:16px system-ui;margin:0;background:#f4f6fa;color:#182230}header{background:#13243a;color:white;padding:22px 7%}
+main{max-width:960px;margin:32px auto;padding:0 20px}.panel{background:white;border:1px solid #dce3ec;border-radius:12px;padding:20px;margin:16px 0}
+button{background:#155eef;color:white;border:0;border-radius:7px;padding:10px 16px;cursor:pointer}
+.item{padding:12px 0;border-bottom:1px solid #e5eaf0}.muted{color:#667085}
+</style></head>
+<body><header><h1>Nautilus Store</h1><div>Enterprise Production Lab · Demo storefront</div></header>
+<main><section class="panel"><h2>Service status</h2><p id="status" class="muted">Checking API...</p><button onclick="load()">Refresh products</button></section>
+<section class="panel"><h2>Products</h2><div id="products">Loading...</div></section>
+<section class="panel"><h2>Operations note</h2><p>This storefront is intentionally simple. Practice API, database, networking, deployment, monitoring, and incident response in the lab.</p></section></main>
+<script>
+async function load(){try{const h=await fetch('/api/health');document.querySelector('#status').textContent=h.ok?'API reachable':'API unhealthy';const r=await fetch('/api/products');if(!r.ok)throw Error('API '+r.status);const d=await r.json();document.querySelector('#products').innerHTML=d.items.map(p=>`<div class="item"><b>${p.name}</b><div class="muted">${p.description||''} · $${p.price} · Stock ${p.stock}</div></div>`).join('')}catch(e){document.querySelector('#status').textContent='API error: '+e.message;document.querySelector('#products').textContent='Products unavailable'}}
+load();
+</script></body></html>

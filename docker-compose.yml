@@ -1,0 +1,56 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-nautilus}
+      MYSQL_USER: ${MYSQL_USER:-nautilus_app}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-local_only_change_me}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-local_root_change_me}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./applications/backend/db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p$${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [nautilus]
+  api:
+    build: ./applications/backend
+    environment:
+      PORT: "3000"
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: ${MYSQL_DATABASE:-nautilus}
+      DB_USER: ${MYSQL_USER:-nautilus_app}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-local_only_change_me}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports: ["3000:3000"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks: [nautilus]
+  frontend:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./applications/frontend:/usr/share/nginx/html:ro
+      - ./infrastructure/networking/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on: [api]
+    ports: ["8080:80"]
+    networks: [nautilus]
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    volumes:
+      - ./platform/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports: ["9090:9090"]
+    depends_on: [api]
+    networks: [nautilus]
+volumes:
+  mysql_data:
+networks:
+  nautilus:
+    driver: bridge

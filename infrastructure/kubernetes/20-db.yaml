@@ -1,0 +1,57 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mysql-pvc
+  namespace: nautilus
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nautilus-db
+  namespace: nautilus
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: nautilus-db}
+  template:
+    metadata:
+      labels: {app: nautilus-db}
+    spec:
+      containers:
+        - name: mysql
+          image: mysql:8.4
+          ports: [{containerPort: 3306}]
+          env:
+            - {name: MYSQL_DATABASE, value: nautilus}
+            - {name: MYSQL_USER, valueFrom: {secretKeyRef: {name: nautilus-db-secret, key: DB_USER}}}
+            - {name: MYSQL_PASSWORD, valueFrom: {secretKeyRef: {name: nautilus-db-secret, key: DB_PASSWORD}}}
+            - {name: MYSQL_ROOT_PASSWORD, value: lab_root_change_me}
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/mysql}
+            - {name: init, mountPath: /docker-entrypoint-initdb.d/01-init.sql, subPath: init.sql, readOnly: true}
+          readinessProbe:
+            exec: {command: ["sh", "-c", "mysqladmin ping -h 127.0.0.1 -uroot -p$MYSQL_ROOT_PASSWORD"]}
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: "1", memory: 1Gi}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: mysql-pvc}
+        - name: init
+          configMap: {name: nautilus-db-init}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nautilus-db
+  namespace: nautilus
+spec:
+  selector: {app: nautilus-db}
+  ports: [{port: 3306, targetPort: 3306}]

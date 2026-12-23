@@ -1,0 +1,25 @@
+pipeline {
+  agent any
+  stages {
+    stage('Checkout') { steps { checkout scm } }
+    stage('Validate') {
+      steps {
+        sh 'test -f applications/backend/package.json'
+        sh 'test -f applications/backend/server.js'
+      }
+    }
+    stage('Build API Image') {
+      steps {
+        sh 'docker build -t nautilus-api:${BUILD_NUMBER} applications/backend'
+      }
+    }
+    stage('Smoke Test') {
+      steps {
+        sh 'echo "TODO: run container and verify /health before publishing"'
+      }
+    }
+  }
+  post {
+    always { echo 'Nautilus pipeline finished. Review stage results.' }
+  }
+}
