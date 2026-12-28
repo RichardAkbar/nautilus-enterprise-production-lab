@@ -1,47 +1,69 @@
-# LNX-001-high-cpu
+# LNX-001 — High CPU Usage
 
 ## 1. Gambaran Insiden
 
-Simulasi gangguan pada kategori linux dalam lingkungan production-like.
+Application server mengalami peningkatan CPU utilization akibat sebuah process Bash yang menjalankan infinite loop.
 
 ## 2. Dampak Bisnis
 
-- Ketersediaan aplikasi atau layanan berpotensi terganggu.
-- Pengguna dapat mengalami kegagalan akses.
-- Layanan yang bergantung pada komponen terdampak dapat mengalami gangguan.
+- Resource CPU mengalami peningkatan penggunaan.
+- Response time aplikasi berpotensi meningkat.
+- Process lain dapat mengalami keterlambatan memperoleh CPU.
+- Availability layanan dapat terdampak jika kondisi berlangsung lama.
 
 ## 3. Gejala
 
-- Ditemukan kondisi resource atau service yang tidak normal.
-- Muncul error pada komponen terkait.
-- Kinerja atau ketersediaan aplikasi mengalami penurunan.
+- CPU usage salah satu process mencapai 100%.
+- Ditemukan process Bash dengan penggunaan CPU tinggi.
+- System load dapat mengalami peningkatan.
 
 ## 4. Lingkungan Lab
 
 - Sistem Operasi: Ubuntu 24.04
-- Kategori: linux
-- Tingkat Kesulitan: Intermediate
+- User: bob
+- Tools: Bash, ps, top, uptime, nice, timeout
+- Resource: Linux logical CPU
 
 ## 5. Tugas Engineer
 
-1. Melakukan investigation terhadap insiden.
-2. Mengidentifikasi komponen yang terdampak.
-3. Mengumpulkan evidence dan menemukan root cause.
-4. Melakukan remediation.
-5. Memastikan layanan kembali normal.
+1. Memeriksa system load.
+2. Mengidentifikasi process dengan CPU tertinggi.
+3. Memeriksa PID, user, command, dan scheduling priority.
+4. Menentukan Root Cause.
+5. Menghentikan process abnormal secara aman.
+6. Memastikan process sudah tidak berjalan.
 
 ## 6. Menjalankan Lab
 
-```bash
-./setup.sh
-./inject-fault.sh
-./verify.sh
-```
+Jalankan dari direktori incident:
+
+    ./setup.sh
+    ./inject-fault.sh
+
+Lakukan investigation:
+
+    uptime
+    ps aux --sort=-%cpu | head -10
+    top
+
+Setelah menemukan process simulasi:
+
+    kill -TERM <PID>
+
+Jalankan verification:
+
+    ./verify.sh
 
 ## 7. Kriteria Keberhasilan
 
-- Root cause berhasil diidentifikasi.
-- Remediation berhasil dilakukan.
-- Kondisi layanan berhasil diverifikasi.
+- Process abnormal berhasil diidentifikasi.
+- Root Cause dapat dijelaskan berdasarkan evidence.
+- Process berhasil dihentikan.
+- Verification menunjukkan process simulasi sudah tidak berjalan.
 
-> Catatan: Gunakan hanya pada lingkungan lab yang terisolasi.
+## 8. Safety
+
+- Simulasi berjalan sebagai user biasa.
+- Tidak memerlukan sudo.
+- Tidak mengubah service sistem.
+- Process memiliki batas waktu otomatis 180 detik.
