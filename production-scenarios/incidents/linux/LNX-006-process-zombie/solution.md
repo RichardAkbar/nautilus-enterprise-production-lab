@@ -1,19 +1,34 @@
-# Solution: LNX-006-process-zombie
+# Solusi: LNX-006-process-zombie
 
-## Hints
-Investigation hints will be added here.
+> Referensi instruktur. Cobalah menyelesaikan incident sebelum membaca bagian ini.
 
-## Investigation
-To be documented.
+## 1. Petunjuk Investigation
 
-## Root Cause
-To be documented.
+Petunjuk untuk membantu proses troubleshooting.
 
-## Remediation
-To be documented.
+## 2. Investigation
 
-## Verification
-To be documented.
+- Gejala yang ditemukan:
+- Evidence yang dikumpulkan:
+- Komponen yang terdampak:
+- Hasil analisis:
 
-## Root Cause Analysis
-To be documented.
+## 3. Root Cause
+
+Jelaskan penyebab utama insiden berdasarkan evidence.
+
+## 4. Remediation
+
+Tuliskan langkah-langkah untuk memperbaiki masalah.
+
+## 5. Verification
+
+Dokumentasikan hasil pemeriksaan setelah remediation.
+
+## 6. Root Cause Analysis (RCA)
+
+- Penyebab utama:
+- Dampak insiden:
+- Faktor pendukung:
+- Tindakan perbaikan:
+- Tindakan pencegahan:

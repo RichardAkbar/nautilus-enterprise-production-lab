@@ -1,24 +1,34 @@
-# Solution: DKR-005-container-network-failure
+# Solusi: DKR-005-container-network-failure
 
-> Instructor reference. Try troubleshooting before reading this file.
+> Referensi instruktur. Cobalah menyelesaikan incident sebelum membaca bagian ini.
 
-## Hints
-Investigation hints will be added here.
+## 1. Petunjuk Investigation
 
-## Investigation
-To be documented.
+Petunjuk untuk membantu proses troubleshooting.
 
-## Root Cause
-To be documented.
+## 2. Investigation
 
-## Remediation
-To be documented.
+- Gejala yang ditemukan:
+- Evidence yang dikumpulkan:
+- Komponen yang terdampak:
+- Hasil analisis:
 
-## Verification
-To be documented.
+## 3. Root Cause
 
-## Root Cause Analysis
-- Root cause: TBD
-- Impact: TBD
-- Corrective actions: TBD
-- Preventive actions: TBD
+Jelaskan penyebab utama insiden berdasarkan evidence.
+
+## 4. Remediation
+
+Tuliskan langkah-langkah untuk memperbaiki masalah.
+
+## 5. Verification
+
+Dokumentasikan hasil pemeriksaan setelah remediation.
+
+## 6. Root Cause Analysis (RCA)
+
+- Penyebab utama:
+- Dampak insiden:
+- Faktor pendukung:
+- Tindakan perbaikan:
+- Tindakan pencegahan:

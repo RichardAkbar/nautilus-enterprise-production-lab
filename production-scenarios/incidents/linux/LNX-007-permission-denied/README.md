@@ -1,34 +1,47 @@
 # LNX-007-permission-denied
 
-## Incident Overview
-Production incident simulation for LNX-007-permission-denied.
+## 1. Gambaran Insiden
 
-## Business Impact
-- Potential service degradation.
-- Application or infrastructure availability may be affected.
+Simulasi gangguan pada kategori linux dalam lingkungan production-like.
 
-## Symptoms
-- Abnormal system behavior.
-- Potential resource or service disruption.
+## 2. Dampak Bisnis
 
-## Lab Environment
-- OS: Ubuntu 24.04
-- Category: Linux & System Administration
+- Ketersediaan aplikasi atau layanan berpotensi terganggu.
+- Pengguna dapat mengalami kegagalan akses.
+- Layanan yang bergantung pada komponen terdampak dapat mengalami gangguan.
 
-## Tasks
-1. Investigate the incident.
-2. Identify the root cause.
-3. Perform remediation.
-4. Verify service recovery.
+## 3. Gejala
 
-## Execution
+- Ditemukan kondisi resource atau service yang tidak normal.
+- Muncul error pada komponen terkait.
+- Kinerja atau ketersediaan aplikasi mengalami penurunan.
+
+## 4. Lingkungan Lab
+
+- Sistem Operasi: Ubuntu 24.04
+- Kategori: linux
+- Tingkat Kesulitan: Intermediate
+
+## 5. Tugas Engineer
+
+1. Melakukan investigation terhadap insiden.
+2. Mengidentifikasi komponen yang terdampak.
+3. Mengumpulkan evidence dan menemukan root cause.
+4. Melakukan remediation.
+5. Memastikan layanan kembali normal.
+
+## 6. Menjalankan Lab
+
 ```bash
 ./setup.sh
 ./inject-fault.sh
 ./verify.sh
 ```
 
-## Acceptance Criteria
-- Root cause identified.
-- Remediation completed.
-- System condition verified.
+## 7. Kriteria Keberhasilan
+
+- Root cause berhasil diidentifikasi.
+- Remediation berhasil dilakukan.
+- Kondisi layanan berhasil diverifikasi.
+
+> Catatan: Gunakan hanya pada lingkungan lab yang terisolasi.

@@ -1,31 +1,36 @@
 # DKR-005-container-network-failure
 
-## 1. Incident Overview
-Docker and Container production incident simulation.
+## 1. Gambaran Insiden
 
-## 2. Business Impact
-- Containerized application may become unavailable.
-- Deployment or application requests may fail.
-- Dependent services may be affected.
+Simulasi gangguan pada kategori docker dalam lingkungan production-like.
 
-## 3. Symptoms
-- Container state is abnormal.
-- Docker events or logs show errors.
-- Application health may be degraded.
+## 2. Dampak Bisnis
 
-## 4. Lab Environment
-- OS: Ubuntu 24.04
-- Platform: Docker
-- Category: Docker & Container
+- Ketersediaan aplikasi atau layanan berpotensi terganggu.
+- Pengguna dapat mengalami kegagalan akses.
+- Layanan yang bergantung pada komponen terdampak dapat mengalami gangguan.
 
-## 5. Tasks
-1. Investigate container status and logs.
-2. Identify the affected component.
-3. Determine the root cause.
-4. Perform remediation.
-5. Verify container and application recovery.
+## 3. Gejala
 
-## 6. Execution
+- Ditemukan kondisi resource atau service yang tidak normal.
+- Muncul error pada komponen terkait.
+- Kinerja atau ketersediaan aplikasi mengalami penurunan.
+
+## 4. Lingkungan Lab
+
+- Sistem Operasi: Ubuntu 24.04
+- Kategori: docker
+- Tingkat Kesulitan: Intermediate
+
+## 5. Tugas Engineer
+
+1. Melakukan investigation terhadap insiden.
+2. Mengidentifikasi komponen yang terdampak.
+3. Mengumpulkan evidence dan menemukan root cause.
+4. Melakukan remediation.
+5. Memastikan layanan kembali normal.
+
+## 6. Menjalankan Lab
 
 ```bash
 ./setup.sh
@@ -33,9 +38,10 @@ Docker and Container production incident simulation.
 ./verify.sh
 ```
 
-## 7. Acceptance Criteria
-- Root cause identified.
-- Remediation completed.
-- Container and application recovery verified.
+## 7. Kriteria Keberhasilan
 
-> Safety: Use only in an isolated lab environment.
+- Root cause berhasil diidentifikasi.
+- Remediation berhasil dilakukan.
+- Kondisi layanan berhasil diverifikasi.
+
+> Catatan: Gunakan hanya pada lingkungan lab yang terisolasi.

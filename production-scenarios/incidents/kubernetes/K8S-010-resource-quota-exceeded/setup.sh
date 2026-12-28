@@ -1,8 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-LAB_DIR="${HOME}/.nautilus-lab/K8S-010-resource-quota-exceeded"
+INCIDENT="K8S-010-resource-quota-exceeded"
+LAB_DIR="${HOME}/.nautilus-lab/$INCIDENT"
+
 mkdir -p "$LAB_DIR"
 
-echo "Lab workspace prepared: $LAB_DIR"
-echo "No Kubernetes resources have been modified."
+echo "======================================"
+echo "PERSIAPAN LINGKUNGAN LAB"
+echo "======================================"
+echo "Incident: $INCIDENT"
+echo "Direktori lab: $LAB_DIR"
+echo "Persiapan berhasil."
+echo "Belum ada konfigurasi sistem yang diubah."

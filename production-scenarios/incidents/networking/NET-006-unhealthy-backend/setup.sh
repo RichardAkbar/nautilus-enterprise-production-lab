@@ -1,8 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-LAB_DIR="${HOME}/.nautilus-lab/NET-006-unhealthy-backend"
+INCIDENT="NET-006-unhealthy-backend"
+LAB_DIR="${HOME}/.nautilus-lab/$INCIDENT"
+
 mkdir -p "$LAB_DIR"
 
-echo "Lab workspace prepared: $LAB_DIR"
-echo "No network configuration has been changed."
+echo "======================================"
+echo "PERSIAPAN LINGKUNGAN LAB"
+echo "======================================"
+echo "Incident: $INCIDENT"
+echo "Direktori lab: $LAB_DIR"
+echo "Persiapan berhasil."
+echo "Belum ada konfigurasi sistem yang diubah."

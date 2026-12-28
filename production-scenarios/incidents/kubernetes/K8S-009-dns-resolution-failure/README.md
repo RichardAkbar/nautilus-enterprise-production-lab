@@ -1,32 +1,36 @@
 # K8S-009-dns-resolution-failure
 
-## 1. Incident Overview
-Kubernetes production incident simulation.
+## 1. Gambaran Insiden
 
-## 2. Business Impact
-- Application availability may be affected.
-- Workloads may become unavailable.
-- Dependent services may experience disruption.
+Simulasi gangguan pada kategori kubernetes dalam lingkungan production-like.
 
-## 3. Symptoms
-- Abnormal Kubernetes resource status.
-- Pod, Node, Service, or Deployment issues.
-- Application health may be degraded.
+## 2. Dampak Bisnis
 
-## 4. Lab Environment
-- Platform: Kubernetes
-- OS: Ubuntu 24.04
-- Category: Kubernetes
-- Difficulty: Intermediate
+- Ketersediaan aplikasi atau layanan berpotensi terganggu.
+- Pengguna dapat mengalami kegagalan akses.
+- Layanan yang bergantung pada komponen terdampak dapat mengalami gangguan.
 
-## 5. Tasks
-1. Investigate Kubernetes resources.
-2. Identify the affected component.
-3. Determine the root cause.
-4. Perform remediation.
-5. Verify workload recovery.
+## 3. Gejala
 
-## 6. Execution
+- Ditemukan kondisi resource atau service yang tidak normal.
+- Muncul error pada komponen terkait.
+- Kinerja atau ketersediaan aplikasi mengalami penurunan.
+
+## 4. Lingkungan Lab
+
+- Sistem Operasi: Ubuntu 24.04
+- Kategori: kubernetes
+- Tingkat Kesulitan: Intermediate
+
+## 5. Tugas Engineer
+
+1. Melakukan investigation terhadap insiden.
+2. Mengidentifikasi komponen yang terdampak.
+3. Mengumpulkan evidence dan menemukan root cause.
+4. Melakukan remediation.
+5. Memastikan layanan kembali normal.
+
+## 6. Menjalankan Lab
 
 ```bash
 ./setup.sh
@@ -34,9 +38,10 @@ Kubernetes production incident simulation.
 ./verify.sh
 ```
 
-## 7. Acceptance Criteria
-- Root cause identified.
-- Remediation completed.
-- Kubernetes workload recovery verified.
+## 7. Kriteria Keberhasilan
 
-> Safety: Use only in an isolated Kubernetes lab.
+- Root cause berhasil diidentifikasi.
+- Remediation berhasil dilakukan.
+- Kondisi layanan berhasil diverifikasi.
+
+> Catatan: Gunakan hanya pada lingkungan lab yang terisolasi.

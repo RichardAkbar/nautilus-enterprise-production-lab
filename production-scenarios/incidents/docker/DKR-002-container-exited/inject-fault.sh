@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-echo "Fault injection scaffold: DKR-002-container-exited"
-echo "No container fault has been injected."
-echo "Incident-specific simulation will be implemented later."
+echo "======================================"
+echo "SIMULASI INSIDEN"
+echo "======================================"
+echo "Simulasi gangguan belum diimplementasikan."
+echo "Belum ada gangguan yang dibuat pada sistem."
